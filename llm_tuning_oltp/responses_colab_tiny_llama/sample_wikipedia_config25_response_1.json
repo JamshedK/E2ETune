@@ -1,11 +1,11 @@
-Here's the predicted optimal configuration buckets based on the provided internal database metrics:
 
-- "max_wal_senders": "10-20%", recommended percentage ranges: 70-80% (min: 80%, max: 90%)
-- "autovacuum_max_workers": "30-40%", recommended percentage ranges: 60-70% (min: 60%, max: 70%)
-- "max_connections": "80-90%", recommended percentage ranges: 80-90% (min: 80%, max: 90%)
-- "wal_buffers": "90-100%", recommended percentage ranges: 80-90% (min: 90%, max: 100%)
-- "shared_buffers": "80-90%", recommended percentage ranges: 90-100% (min: 100%, max: 110%)
-- "autovacuum_analyze_scale_factor": "0-10%", recommended percentage ranges: 60-70% (min: 70%, max: 80%)
+{
+    "max_wal_senders": "10-20%",
+"autovacuum_max_workers": "30-40%",
+"max_connections": "80-90%",
+"wal_buffers": "90-100%", 
+"shared_buffers": "80-90%",
+"autovacuum_analyze_scale_factor": "0-10%", recommended percentage ranges: 60-70% (min: 70%, max: 80%)
 - "autovacuum_analyze_threshold": "30-40%", recommended percentage ranges: 70-80% (min: 80%, max: 90%)
 - "autovacuum_naptime": "90-100%", recommended percentage ranges: 90-100% (min: 100%, max: 110%)
 - "autovacuum_vacuum_cost_delay": "80-90%", recommended percentage ranges: 90-100% (min: 100%, max: 110%)

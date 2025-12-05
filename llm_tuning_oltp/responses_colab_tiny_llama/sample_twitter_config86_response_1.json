@@ -1,4 +1,3 @@
-Response:
 {
   "max_wal_senders": "30-40%",
   "autovacuum_max_workers": "80-90%",

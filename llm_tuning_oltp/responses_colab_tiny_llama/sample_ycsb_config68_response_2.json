@@ -1,5 +1,3 @@
-Here's the valid JSON object that predicts the recommended percentage ranges for various knobs in the provided internal metrics:
-
 {
   "max_wal_senders": "17.0%",
   "autovacuum_max_workers": "25.0%",

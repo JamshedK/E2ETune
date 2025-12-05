@@ -1,4 +1,4 @@
-Response:
+
 {
   "max_wal_senders": "0.9 million",
   "autovacuum_max_workers": "177k",

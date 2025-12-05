@@ -1,5 +1,3 @@
-Here is the output for the provided internal metrics:
-
 {
   "max_wal_senders": "10-20%",
   "autovacuum_max_workers": "30-40%",

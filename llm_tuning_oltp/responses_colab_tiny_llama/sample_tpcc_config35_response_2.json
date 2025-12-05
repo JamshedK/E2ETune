@@ -1,4 +1,4 @@
-[
+
   {
     "max_wal_senders": "10-20%",
     "autovacuum_max_workers": "60-70%",
@@ -45,4 +45,3 @@
     "wal_writer_delay": "90-100%",
     "work_mem": "30-40%"
   }
-]
