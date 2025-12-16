@@ -140,5 +140,5 @@
   "commit_delay": "80-90%",
   "commit_siblings": "10-20%",
   "cursor_tuple_fraction": "80-90%",
-  "deadlock_timeout": "20-30%",
-  "default_statistics_target
+  "deadlock_timeout": "20-30%"
+}

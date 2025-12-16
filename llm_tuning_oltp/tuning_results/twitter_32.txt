@@ -1,0 +1,3 @@
+default: -21122.637658506446
+sample_twitter_config32_response_1.json: -21642.073841440666
+sample_twitter_config32_response_2.json: -21631.252583424066

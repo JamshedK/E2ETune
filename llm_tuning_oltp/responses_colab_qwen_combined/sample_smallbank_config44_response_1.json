@@ -142,4 +142,5 @@
   "geqo_seed": "30-40%",
   "geqo_threshold": "20-30%",
   "join_collapse_limit": "90-100%",
-  "maintenance_work_mem": "70-80%",
+  "maintenance_work_mem": "70-80%"
+}

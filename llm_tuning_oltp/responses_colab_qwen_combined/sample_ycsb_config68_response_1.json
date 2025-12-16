@@ -64,7 +64,7 @@
   "maintenance_work_mem": "80-90%",
   "max_wal_senders": "50-60%",
   "background_journaled": "60-70%",
-  "background谢绝:" "30-40%",
+  "background": "30-40%",
   "shared_buffers": "0-10%",
   "autovacuum_naptime": "60-70%",
   "max_connections": "10-20%",
@@ -139,5 +139,5 @@
   "bgwriter_lru_maxpages": "30-40%",
   "checkpoint_completion_target": "0-10%",
   "checkpoint_flush_after": "20-30%",
-  "checkpoint_timeout": "20-30%",
-  "commit_delay": "0-10%",
+  "checkpoint_timeout": "20-30%"
+}

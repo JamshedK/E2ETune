@@ -140,5 +140,5 @@
   "join_collapse_limit": "10-20%",
   "maintenance_work_mem": "0-10%",
   "max_wal_senders": "0-10%",
-  "after_session_checkpoint": "30-40%",
-  "after_auto_clean": "0
+  "after_session_checkpoint": "30-40%"
+}

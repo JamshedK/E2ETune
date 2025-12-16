@@ -142,5 +142,5 @@
   "effective_io_concurrency": "70-80%",
   "from_collapse_limit": "10-20%",
   "geqo_effort": "10-20%",
-  "geqo_generations": "40-50%",
-  "geqo_pool_size
+  "geqo_generations": "40-50%"
+}

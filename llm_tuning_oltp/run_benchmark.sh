@@ -1,4 +1,4 @@
-cd /home/karimnazarovj/E2ETune/benchbase/target/benchbase-postgres
+cd /home/farshedvardtgem22/E2ETune/benchbase/target/benchbase-postgres
 # log the current directory
 pwd
 BENCHNAME=$1

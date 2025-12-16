@@ -142,4 +142,5 @@
   "stat_partitioning": "20-30%",
   "sub_batch_mode_purge": "20-30%",
   "suggest_analyze": "30-40%",
-  "suggest_indexes": "60-70
+  "suggest_indexes": "60-70"
+}

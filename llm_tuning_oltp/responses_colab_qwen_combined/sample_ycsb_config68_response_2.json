@@ -144,5 +144,5 @@
   "use_remote_backup": "70-80%",
   "weigh_blacklist": "90-100%",
   "writing_temp_to_file": "0-10%",
-  "write_barrier": "10-20%",
-  "zombie_process_lifo_time": "20
+  "write_barrier": "10-20%"
+}

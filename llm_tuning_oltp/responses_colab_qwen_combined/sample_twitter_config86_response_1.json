@@ -137,5 +137,5 @@
   "autovacuum_vacuum_threshold": "40-50%",
   "max_wal_senders": "80-90%",
   "vacuum_threshold": "90-100%",
-  "geqo_threshold": "30-40%",
-  "tr
+  "geqo_threshold": "30-40%"
+}

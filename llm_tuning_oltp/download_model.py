@@ -7,7 +7,7 @@ os.makedirs(model_path, exist_ok=True)
 
 print("Downloading model...")
 snapshot_download(
-    repo_id="Mark237/db-tuning-randomdata-qwen2.5-1.5b",
+    repo_id="Mark237/Qwen2.5-1.5B-DB-Tuning-SMAC-2",
     local_dir=model_path,
     local_dir_use_symlinks=False,
 )

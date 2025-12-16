@@ -142,4 +142,5 @@
   "file_descriptor_limit": "50-60%",
   "geqo_seed": "40-50%",
   "geqo_threshold": "70-80%",
-  "join_collapse_limit": "20-30%",
+  "join_collapse_limit": "20-30%"
+}

@@ -141,5 +141,5 @@
   "vacuum_threshold_jit": "10-20%",
   "background_job_pool_size": "90-100%",
   "bgwriter_lru_maxpages": "50-60%",
-  "self_healing": "90-100%",
-  "autovacuum_analyze_scale_factor":
+  "self_healing": "90-100%"
+}

@@ -1,0 +1,16 @@
+{
+    "xact_commit": 1331125.0,
+    "xact_rollback": 0.0,
+    "blks_read": 437560.0,
+    "blks_hit": 31367156.0,
+    "tup_returned": 23162076.0,
+    "tup_fetched": 22270489.0,
+    "tup_inserted": 385655.0,
+    "conflicts": 0.0,
+    "tup_updated": 0.0,
+    "tup_deleted": 0.0,
+    "disk_read_count": 556730.0,
+    "disk_write_count": 36526.0,
+    "disk_read_bytes": 4560732160.0,
+    "disk_write_bytes": 299220992.0
+}

@@ -121,6 +121,5 @@
   "max_connections": "30-40%",
   "shared_buffers": "70-80%",
   "temporary_buffers": "90-100%",
-  "wal_buffers": "50-60%",
-  "wasts": "60-70%",
+  "wal_buffers": "50-60%"
 }

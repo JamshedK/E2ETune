@@ -144,5 +144,5 @@
   "background_journals": "30-40%",
   "bgwriter_lru_multiplier": "20-30%",
   "checkpoint_timeout_seconds": "10-20%",
-  "citext_max_bynames": "60-70%",
-  "concurrency_limit":
+  "citext_max_bynames": "60-70%"
+}

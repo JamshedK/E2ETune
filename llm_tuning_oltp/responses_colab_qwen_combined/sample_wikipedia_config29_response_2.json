@@ -139,5 +139,5 @@
   "backend_flush_after": "30-40%",
   "bgwriter_delay": "50-60%",
   "bgwriter_flush_after": "80-90%",
-  "bgwriter_lru_maxpages": "20-30%",
-  "bgwriter_lru_multiplier": "60
+  "bgwriter_lru_maxpages": "20-30%"
+}

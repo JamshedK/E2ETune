@@ -1,0 +1,3 @@
+default: -1024.3266987511356
+sample_smallbank_config68_response_2.json: -1031.0526025290544
+sample_smallbank_config68_response_2.json: -1110.0526025290544

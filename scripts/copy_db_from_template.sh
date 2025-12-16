@@ -1,5 +1,5 @@
 #!/bin/bash
-# filepath: /home/karimnazarovj/gptuner/scripts/copy_db_from_template.sh
+# filepath: /home/farshedvardtgem22/gptuner/scripts/copy_db_from_template.sh
 
 echo "Recreating tpcc_50 database from template..."
 

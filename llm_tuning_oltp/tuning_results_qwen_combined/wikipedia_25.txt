@@ -1,0 +1,2 @@
+default: -6183.008745768631
+sample_wikipedia_config25_response_1.json: -5996.088879716883

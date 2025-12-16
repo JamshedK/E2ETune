@@ -113,9 +113,6 @@ def apply_configuration_and_get_metrics(config, workload_file, db, executor):
     # reset the configuration 
     db.remove_auto_conf()
 
-    # recreate the database 
-    db.recreate_from_template()
-
     # run config 
     qps = executor.run_config(config=config, workload_file=workload_file)
 
@@ -130,10 +127,24 @@ def main():
     
     # Load config from ini file
     args = load_config(cmd.config)
+
+    # Get workload info from config
+    workload_name = args['benchmark_config']['workload_name']  # e.g., 'smallbank'
+    workload_config = args['benchmark_config']['workload_config']  # e.g., '44'
+    responses_folder = 'llm_tuning_oltp/responses_colab_tiny_llama'
     
-    # Full workload path
-    workload_file = os.path.join('oltp_workloads', args['benchmark_config']['workload_file'])
+    # Build file paths dynamically
+    files = [
+        f'sample_{workload_name}_config{workload_config}_response_1.json',
+        f'sample_{workload_name}_config{workload_config}_response_2.json'
+    ]
+    workload_file = f'oltp_workloads/{workload_name}/sample_{workload_name}_config{workload_config}.xml'
     
+    print(f"Workload: {workload_name}, Config: {workload_config}")
+    print(f"Workload file: {workload_file}")
+    print(f"Response files: {files}")
+
+
     knobs_detail = get_knobs(args['tuning_config']['knob_config'])
 
     db = Database(config=args, path=args['tuning_config']['knob_config'])
@@ -146,18 +157,15 @@ def main():
     qps_list.append(("default", qps))
     print("Default configuration run complete.")
 
-    # get each json file in the responses folder
-    responses_folder = args['llm_config']['responses_folder']
-    files = os.listdir(responses_folder)
-    files = [f for f in files if f.endswith('.json')]
-    print(f"Found {len(files)} response files in {responses_folder}")
+   
+    print(f"Processing {len(files)} response files for smallbank")
 
     # convert each file to numeric and run
     for file in files:
         with open(os.path.join(responses_folder, file), 'r') as f:
             try:
                 config_dict = json.load(f)
-                print(f"\nProcessing file: {file}")
+                print(f"\nProcessing file: {file} in {responses_folder}")
                 out = convert_labels_to_numeric(knobs_detail, config_dict)
                 # run configuration and get the metrics
                 metric = apply_configuration_and_get_metrics(out, workload_file, db, executor)
@@ -173,7 +181,8 @@ def main():
     qps_list = sorted(qps_list, key=lambda x: x[0])
 
     # save the qps_list to a file
-    output_file = 'llm_tuning_oltp/model_output_qps.txt'
+    os.makedirs('llm_tuning_oltp/tuning_results_tiny_llama', exist_ok=True)
+    output_file = f'llm_tuning_oltp/tuning_results_tiny_llama/{workload_name}_{workload_config}.txt'
     with open(output_file, 'w') as f:
         for file, qps in qps_list:
             f.write(f"{file}: {qps}\n")

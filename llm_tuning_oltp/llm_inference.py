@@ -130,9 +130,13 @@ def main():
     model_name = "./local_model"
     bot = E2ETuneBot(model_name)
     
-    # Run with JSON prompt file
-    prompt_file = "prompts/sample_tpcc_config13_prompt.json"
-    bot.run_prompt(prompt_file, num_samples=2)
+    prompt_folder = "prompts"
+    # get everything in prompt_folder
+    for prompt_file in os.listdir(prompt_folder):
+        if prompt_file.endswith("_prompt.json"):
+            full_prompt_path = os.path.join(prompt_folder, prompt_file)
+            print(f"\n=== Running prompt: {full_prompt_path} ===")
+        bot.run_prompt(full_prompt_path, num_samples=2)
 
 
 if __name__ == "__main__":

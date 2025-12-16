@@ -22,7 +22,7 @@ CONFIG = {
         'port': '5432',
         'user': 'postgres',
         'password': '123456',
-        'database': 'tpcc',
+        'database': 'twitter',
         'data_path': '/var/lib/postgresql/14/main'
     },
     'tuning_config': {
@@ -30,17 +30,17 @@ CONFIG = {
         'log_path': 'llm_tuning_oltp/oltp.log'
     },
     'benchmark_config': {
-        'benchmark': 'tpcc',
+        'benchmark': 'twitter',
         'tool': 'benchbase',
         'type': 'oltp',
-        'benchbase_jar': '/home/karimnazarovj/E2ETune/benchbase/target/benchbase-postgres/benchbase.jar',
-        'workload_path': 'oltp_workloads/tpcc',
+        'benchbase_jar': '/home/farshedvardtgem22/E2ETune/benchbase/target/benchbase-postgres/benchbase.jar',
+        'workload_path': 'oltp_workloads/twitter',
         'thread': '4',
         'log_path': 'llm_tuning_oltp/oltp.log'
     },
     'surrogate_config': {
         'model_name': 'random_forest',
-        'model_path': '/home/karimnazarovj/E2ETune/surrogate_model/surrogate.pkl',
+        'model_path': '/home/farshedvardtgem22/E2ETune/surrogate_model/surrogate.pkl',
         'feature_path': 'SuperWG/feature.json'
     }
 }
@@ -86,7 +86,7 @@ class LLMTuning:
         
         # save the internal metrics to a file
         benchmark_name = self.args['benchmark_config']['benchmark']
-        workload_name = os.path.splitext(os.path.basename(workload_file))[0]  # e.g., "sample_tpcc_config0"
+        workload_name = os.path.splitext(os.path.basename(workload_file))[0]  # e.g., "sample_twitter_config0"
         metrics_dir = f"llm_tuning_oltp/internal_metrics"
         os.makedirs(metrics_dir, exist_ok=True)
         metrics_file = f"{metrics_dir}/{workload_name}_internal_metrics.json"
@@ -98,21 +98,28 @@ class LLMTuning:
         return {"internal_metrics": internal_metrics, "qps": qps}
 
     def format_inner_metrics(self, internal_metrics):
-        """Format internal metrics in human-readable format."""
-        inner_metrics_string = ''
+        """Format internal metrics as JSON string with human-readable values."""
+        metrics_dict = {}
         for name in inner_names:
             value = internal_metrics.get(name, 0)
             if value > 0 and value < 1:
-                if value < 0.3333: inner_metrics_string += f'{name}: low; '
-                elif value < 0.66667: inner_metrics_string += f'{name}: middle; '
-                else: inner_metrics_string += f'{name}: high; '
+                if value < 0.3333: 
+                    metrics_dict[name] = "low"
+                elif value < 0.66667: 
+                    metrics_dict[name] = "middle"
+                else: 
+                    metrics_dict[name] = "high"
             elif value > 0 and value < 1000:
-                inner_metrics_string += f'{name}: {(int(value * 100)) / 100.0}; '
+                metrics_dict[name] = f"{(int(value * 100)) / 100.0}"
             elif value < 1000000:
-                inner_metrics_string += f'{name}: {(int(value/ 1000))}k; '
+                metrics_dict[name] = f"{(int(value / 1000))}k"
             elif value >= 1000000: 
-                inner_metrics_string += f'{name}: {(int(value/ 100000)) / 10} million; '
-        return inner_metrics_string
+                metrics_dict[name] = f"{(int(value / 100000)) / 10} million"
+            else:
+                metrics_dict[name] = float(value)
+        
+        # Convert to JSON string with indentation (creates \n and spaces when saved)
+        return json.dumps(metrics_dict, indent=2)
 
     def generate_prompt(self):
         database = 'PostgreSQL'
@@ -147,12 +154,17 @@ class LLMTuning:
 
 if __name__ == "__main__":
     # Just provide the workload file name (include subdirectory for OLTP benchmarks)
-    workload_file = 'tpcc/sample_tpcc_config13.xml'
-    
-    # Derive workload name from file (remove .xml extension and path)
-    workload_name = os.path.basename(workload_file).replace('.xml', '')
-    
-    # create a LLMTuning instance
-    llm_tuner = LLMTuning(workload_file, workload_name, database='tpcc_50')
+    # workload_file = ['tpcc/sample_tpcc_config35.xml', 'tpcc/sample_tpcc_config55.xml']
+    # workload_file = ['smallbank/sample_smallbank_config44.xml', 'smallbank/sample_smallbank_config68.xml']
+    # workload_file = ['ycsb/sample_ycsb_config44.xml', 'ycsb/sample_ycsb_config68.xml']
+    # workload_file = ['twitter/sample_wikipedia_config25.xml', 'wikipedia/sample_wikipedia_config29.xml']
+    workload_file = ['twitter/sample_twitter_config32.xml', 'twitter/sample_twitter_config86.xml']
+    database_name = 'twitter'
 
-    llm_tuner.generate_prompt()
+    for wf in workload_file:
+        workload_name = os.path.basename(wf).replace('.xml', '')
+    
+        # create a LLMTuning instance
+        llm_tuner = LLMTuning(wf, workload_name, database=database_name)
+
+        llm_tuner.generate_prompt()

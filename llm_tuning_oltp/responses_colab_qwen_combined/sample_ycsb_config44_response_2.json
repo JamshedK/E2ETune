@@ -142,5 +142,5 @@
   "checkpoint_flush_after": "40-50%",
   "checkpoint_timeout": "10-20%",
   "commit_delay": "90-100%",
-  "commit_siblings": "40-50%",
-  "cursor_tuple_fraction": "3
+  "commit_siblings": "40-50%"
+}

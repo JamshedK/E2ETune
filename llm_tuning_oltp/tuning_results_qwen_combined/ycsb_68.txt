@@ -1,0 +1,3 @@
+default: -31450.841410592653
+sample_ycsb_config68_response_1.json: -26068.391960942394
+sample_ycsb_config68_response_2.json: -31003.300176528024

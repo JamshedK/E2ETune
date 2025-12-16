@@ -140,5 +140,5 @@
   "autovacuum_analyze_threshold": "60-70%",
   "autovacuum_naptime": "30-40%",
   "autovacuum_vacuum_cost_delay": "20-30%",
-  "autovacuum_vacuum_cost_limit": "90-100%",
-  "autovacuum_vacuum_scale_factor": "80-90
+  "autovacuum_vacuum_cost_limit": "90-100%"
+}
