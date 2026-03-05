@@ -1,0 +1,7 @@
+{
+    "disk_page_dirty": "90% to 100%",
+    "effective_page_hit": "70% to 80%",
+    "effective_page_miss": "30% to 40%",
+    "wal_writer_delay": "50% to 60%",
+    "work_mem": "80% to 90%"
+}

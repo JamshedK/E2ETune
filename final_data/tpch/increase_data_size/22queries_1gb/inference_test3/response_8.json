@@ -1,0 +1,5 @@
+{
+    "disk_writer_delay": "20% to 30%",
+    "disk_writer_limit": "20% to 30%",
+    "work_mem": "00% to 10%"
+}

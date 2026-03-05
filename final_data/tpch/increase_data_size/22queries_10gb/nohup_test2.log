@@ -1,0 +1,993 @@
+nohup: ignoring input
+/home/karimnazarovj/miniconda3/envs/e2e_env/lib/python3.8/site-packages/paramiko/pkey.py:100: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "cipher": algorithms.TripleDES,
+/home/karimnazarovj/miniconda3/envs/e2e_env/lib/python3.8/site-packages/paramiko/transport.py:258: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "class": algorithms.TripleDES,
+Start time: 2026-01-21 02:00:13
+Unix Start time: 1768960813.4360313
+Running default configuration for workload
+Resetting PostgreSQL...
+📦 Removing corrupted postgresql.auto.conf...
+⏳ Waiting briefly...
+🔁 Restarting PostgreSQL using pg_ctlcluster...
+✅ PostgreSQL restarted successfully.
+PostgreSQL reset complete.
+Resetting inner metrics...
+Connecting to PostgreSQL at localhost:5432 with database tpch_10_template
+Internal metrics reset successfully.
+Workload executor is called
+Step 1: Change the database knobs
+Step 2: Run OLAP workload
+Workload path: ./custom_olap_workloads/tpch_22.sql
+Loaded 22 queries, 1 threads
+----Executing workload with tpch_10_template
+Thread 0: Query 1 executed in 15.85s
+Thread 0: Query 2 executed in 4.36s
+Thread 0: Query 3 executed in 7.02s
+Thread 0: Query 4 executed in 1.69s
+Thread 0: Query 5 executed in 2.91s
+Thread 0: Query 6 executed in 2.40s
+Thread 0: Query 7 executed in 5.31s
+Thread 0: Query 8 executed in 3.17s
+Thread 0: Query 9 executed in 9.77s
+Thread 0: Query 10 executed in 3.65s
+Thread 0: Query 11 executed in 1.80s
+Thread 0: Query 12 executed in 5.07s
+Thread 0: Query 13 executed in 25.57s
+Thread 0: Query 14 executed in 2.69s
+Thread 0: Query 15 executed in 6.88s
+Thread 0: Query 16 executed in 2.30s
+Thread 0: Query 17 executed in 20.58s
+Thread 0: Query 18 executed in 26.41s
+Thread 0: Query 19 executed in 0.42s
+Thread 0: Query 20 executed in 14.75s
+Thread 0: Query 21 executed in 7.80s
+Thread 0: Query 22 executed in 0.55s
+
+==================================================
+Total queries: 22
+Total execution time: 170.97s
+Throughput: 0.13 queries/sec
+==================================================
+Configuration: None, QPS: -170.96974968910217
+Default configuration run complete for workload
+-----------------Default Total Time: -170.96974968910217--------------------
+Default configuration run complete.
+Found 8 files in final_data/tpch/increase_data_size/22queries_10gb/inference_test2
+Processing file: response_7.json
+Converted max_wal_senders: 60% to 70% to 32.5
+Converted autovacuum_max_workers: 10% to 20% to 30.849999999999998
+Converted max_connections: 00% to 10% to 197.5
+Converted wal_buffers: 50% to 60% to 72089.15
+Converted shared_buffers: 00% to 10% to 209730.4
+Converted autovacuum_analyze_scale_factor: 90% to 100% to 95.0
+Converted autovacuum_analyze_threshold: 80% to 90% to 1825361099.9499998
+Converted autovacuum_naptime: 10% to 20% to 322123.30000000005
+Converted autovacuum_vacuum_cost_delay: 40% to 50% to 44.449999999999996
+Converted autovacuum_vacuum_cost_limit: 90% to 100% to 9499.949999999999
+Converted autovacuum_vacuum_scale_factor: 40% to 50% to 45.0
+Converted autovacuum_vacuum_threshold: 40% to 50% to 966367641.15
+Converted backend_flush_after: 80% to 90% to 217.60000000000002
+Converted bgwriter_delay: 20% to 30% to 2507.5
+Converted bgwriter_flush_after: 20% to 30% to 64.0
+Converted bgwriter_lru_maxpages: 50% to 60% to 550.0
+Converted bgwriter_lru_multiplier: 30% to 40% to 3.5
+Converted checkpoint_completion_target: 00% to 10% to 0.05
+Converted checkpoint_flush_after: 90% to 100% to 243.20000000000002
+Converted checkpoint_timeout: 40% to 50% to 1636.5
+Converted commit_delay: 50% to 60% to 55000.0
+Converted commit_siblings: 20% to 30% to 250.0
+Converted cursor_tuple_fraction: 00% to 10% to 0.05
+Converted deadlock_timeout: 00% to 10% to 107374183.3
+Converted default_statistics_target: 00% to 10% to 500.95
+Converted effective_cache_size: 70% to 80% to 1610612735.5
+Converted effective_io_concurrency: 90% to 100% to 950.0
+Converted from_collapse_limit: 20% to 30% to 536870912.5
+Converted geqo_effort: 20% to 30% to 3.25
+Converted geqo_generations: 20% to 30% to 536870911.75
+Converted geqo_pool_size: 10% to 20% to 322122547.04999995
+Converted geqo_seed: 00% to 10% to 0.05
+Converted geqo_threshold: 70% to 80% to 1610612735.75
+Converted join_collapse_limit: 10% to 20% to 322122547.9
+Converted maintenance_work_mem: 30% to 40% to 751619942.0500001
+Converted temp_buffers: 20% to 30% to 268435530.75
+Converted temp_file_limit: middle to 268435530.75
+Converted vacuum_cost_delay: 20% to 30% to 25.0
+Converted vacuum_cost_limit: 70% to 80% to 7500.25
+Converted vacuum_cost_page_dirty: 80% to 90% to 8500.0
+Converted vacuum_cost_page_hit: 70% to 80% to 7500.0
+Converted vacuum_cost_page_miss: 80% to 90% to 8500.0
+Converted wal_writer_delay: 60% to 70% to 6500.349999999999
+Converted work_mem: 40% to 50% to 966367676.35
+Resetting PostgreSQL...
+📦 Removing corrupted postgresql.auto.conf...
+⏳ Waiting briefly...
+🔁 Restarting PostgreSQL using pg_ctlcluster...
+✅ PostgreSQL restarted successfully.
+PostgreSQL reset complete.
+Workload executor is called
+Step 1: Change the database knobs
+Appling configuration
+Change knob function called...
+Connecting to PostgreSQL at localhost:5432 with database tpch_10_template
+Set max_wal_senders = 32
+Set autovacuum_max_workers = 30
+Set max_connections = 197
+Set wal_buffers = 72089
+Set shared_buffers = 209730
+Set autovacuum_analyze_scale_factor = 95.0
+Set autovacuum_analyze_threshold = 1825361099
+Set autovacuum_naptime = 322123
+Set autovacuum_vacuum_cost_delay = 44
+Set autovacuum_vacuum_cost_limit = 9499
+Set autovacuum_vacuum_scale_factor = 45.0
+Set autovacuum_vacuum_threshold = 966367641
+Set backend_flush_after = 217
+Set bgwriter_delay = 2507
+Set bgwriter_flush_after = 64
+Set bgwriter_lru_maxpages = 550
+Set bgwriter_lru_multiplier = 3
+Set checkpoint_completion_target = 0.05
+Set checkpoint_flush_after = 243
+Set checkpoint_timeout = 1636
+Set commit_delay = 55000
+Set commit_siblings = 250
+Set cursor_tuple_fraction = 0.05
+Set deadlock_timeout = 107374183
+Set default_statistics_target = 500
+Set effective_cache_size = 1610612735
+Set effective_io_concurrency = 950
+Set from_collapse_limit = 536870912
+Set geqo_effort = 3
+Set geqo_generations = 536870911
+Set geqo_pool_size = 322122547
+Set geqo_seed = 0.05
+Set geqo_threshold = 1610612735
+Set join_collapse_limit = 322122547
+Set maintenance_work_mem = 751619942
+Set temp_buffers = 268435530
+Set temp_file_limit = -1
+Set vacuum_cost_delay = 25
+Set vacuum_cost_limit = 7500
+Set vacuum_cost_page_dirty = 8500
+Set vacuum_cost_page_hit = 7500
+Set vacuum_cost_page_miss = 8500
+Set wal_writer_delay = 6500
+Set work_mem = 966367676
+Applied knobs successfully!
+Stopping PostgreSQL 14...
+Starting PostgreSQL 14...
+PostgreSQL 12 restarted successfully!
+Database restarted successfully after applying knobs.
+Step 2: Run OLAP workload
+Workload path: ./custom_olap_workloads/tpch_22.sql
+Loaded 22 queries, 1 threads
+----Executing workload with tpch_10_template
+Thread 0: Query 1 executed in 15.68s
+Thread 0: Query 2 executed in 4.10s
+Thread 0: Query 3 executed in 5.01s
+Thread 0: Query 4 executed in 2.10s
+Thread 0: Query 5 executed in 6.03s
+Thread 0: Query 6 executed in 2.59s
+Thread 0: Query 7 executed in 7.33s
+Thread 0: Query 8 executed in 2.98s
+Thread 0: Query 9 executed in 10.92s
+Thread 0: Query 10 executed in 4.52s
+Thread 0: Query 11 executed in 1.35s
+Thread 0: Query 12 executed in 5.31s
+Thread 0: Query 13 executed in 19.06s
+Thread 0: Query 14 executed in 3.14s
+Thread 0: Query 15 executed in 6.44s
+Thread 0: Query 16 executed in 2.20s
+Thread 0: Query 17 executed in 25.21s
+Thread 0: Query 18 executed in 48.36s
+Thread 0: Query 19 executed in 0.61s
+Thread 0: Query 20 executed in 22.82s
+Thread 0: Query 21 executed in 5.55s
+Thread 0: Query 22 executed in 0.65s
+
+==================================================
+Total queries: 22
+Total execution time: 201.97s
+Throughput: 0.11 queries/sec
+==================================================
+Configuration: {'max_wal_senders': 32, 'autovacuum_max_workers': 30, 'max_connections': 197, 'wal_buffers': 72089, 'shared_buffers': 209730, 'autovacuum_analyze_scale_factor': 95.0, 'autovacuum_analyze_threshold': 1825361099, 'autovacuum_naptime': 322123, 'autovacuum_vacuum_cost_delay': 44, 'autovacuum_vacuum_cost_limit': 9499, 'autovacuum_vacuum_scale_factor': 45.0, 'autovacuum_vacuum_threshold': 966367641, 'backend_flush_after': 217, 'bgwriter_delay': 2507, 'bgwriter_flush_after': 64, 'bgwriter_lru_maxpages': 550, 'bgwriter_lru_multiplier': 3, 'checkpoint_completion_target': 0.05, 'checkpoint_flush_after': 243, 'checkpoint_timeout': 1636, 'commit_delay': 55000, 'commit_siblings': 250, 'cursor_tuple_fraction': 0.05, 'deadlock_timeout': 107374183, 'default_statistics_target': 500, 'effective_cache_size': 1610612735, 'effective_io_concurrency': 950, 'from_collapse_limit': 536870912, 'geqo_effort': 3, 'geqo_generations': 536870911, 'geqo_pool_size': 322122547, 'geqo_seed': 0.05, 'geqo_threshold': 1610612735, 'join_collapse_limit': 322122547, 'maintenance_work_mem': 751619942, 'temp_buffers': 268435530, 'temp_file_limit': -1.0, 'vacuum_cost_delay': 25, 'vacuum_cost_limit': 7500, 'vacuum_cost_page_dirty': 8500, 'vacuum_cost_page_hit': 7500, 'vacuum_cost_page_miss': 8500, 'wal_writer_delay': 6500, 'work_mem': 966367676}, QPS: -201.97089910507202
+-----------------Total Time: -201.97089910507202--------------------
+Processing file: response_6.json
+Converted max_wal_senders: 50% to 60% to 27.5
+Converted autovacuum_max_workers: 40% to 50% to 90.55
+Converted max_connections: 10% to 20% to 492.5
+Converted wal_buffers: 80% to 90% to 111411.04999999999
+Converted shared_buffers: 40% to 50% to 1887445.5999999999
+Converted autovacuum_analyze_scale_factor: 90% to 100% to 95.0
+Converted autovacuum_analyze_threshold: 00% to 10% to 107374182.35
+Converted autovacuum_naptime: 10% to 20% to 322123.30000000005
+Converted autovacuum_vacuum_cost_delay: 90% to 100% to 94.94999999999999
+Converted autovacuum_vacuum_cost_limit: 10% to 20% to 1499.15
+Converted autovacuum_vacuum_scale_factor: 50% to 60% to 55.0
+Converted autovacuum_vacuum_threshold: 50% to 60% to 1181116005.85
+Converted backend_flush_after: 40% to 50% to 115.2
+Converted bgwriter_delay: 90% to 100% to 9500.5
+Converted bgwriter_flush_after: 30% to 40% to 89.60000000000001
+Converted bgwriter_lru_maxpages: 10% to 20% to 150.0
+Converted bgwriter_lru_multiplier: 60% to 70% to 6.5
+Converted checkpoint_completion_target: 90% to 100% to 0.9500000000000001
+Converted checkpoint_flush_after: 90% to 100% to 243.20000000000002
+Converted checkpoint_timeout: 80% to 90% to 3064.5
+Converted commit_delay: 00% to 10% to 5000.0
+Converted commit_siblings: 50% to 60% to 550.0
+Converted cursor_tuple_fraction: 90% to 100% to 0.9500000000000001
+Converted deadlock_timeout: 50% to 60% to 1181116006.3
+Converted default_statistics_target: 70% to 80% to 7500.25
+Converted effective_cache_size: 00% to 10% to 107374183.3
+Converted effective_io_concurrency: 60% to 70% to 650.0
+Converted from_collapse_limit: 70% to 80% to 1610612735.5
+Converted geqo_effort: 30% to 40% to 4.15
+Converted geqo_generations: 00% to 10% to 107374182.35
+Converted geqo_pool_size: 00% to 10% to 107374182.35
+Converted geqo_seed: 90% to 100% to 0.9500000000000001
+Converted geqo_threshold: 60% to 70% to 1395864371.25
+Converted join_collapse_limit: 40% to 50% to 966367641.6999999
+Converted maintenance_work_mem: 40% to 50% to 966368204.35
+Converted temp_buffers: 40% to 50% to 483183875.34999996
+Converted temp_file_limit: middle to 483183875.34999996
+Converted vacuum_cost_delay: 40% to 50% to 45.0
+Converted vacuum_cost_limit: 00% to 10% to 500.95
+Converted vacuum_cost_page_dirty: 40% to 50% to 4500.0
+Converted vacuum_cost_page_hit: 40% to 50% to 4500.0
+Converted vacuum_cost_page_miss: 00% to 10% to 500.0
+Converted wal_writer_delay: 60% to 70% to 6500.349999999999
+Converted work_mem: 30% to 40% to 751619318.0500001
+Resetting PostgreSQL...
+📦 Removing corrupted postgresql.auto.conf...
+⏳ Waiting briefly...
+🔁 Restarting PostgreSQL using pg_ctlcluster...
+✅ PostgreSQL restarted successfully.
+PostgreSQL reset complete.
+Workload executor is called
+Step 1: Change the database knobs
+Appling configuration
+Change knob function called...
+Connecting to PostgreSQL at localhost:5432 with database tpch_10_template
+Set max_wal_senders = 27
+Set autovacuum_max_workers = 90
+Set max_connections = 492
+Set wal_buffers = 111411
+Set shared_buffers = 1887445
+Set autovacuum_analyze_scale_factor = 95.0
+Set autovacuum_analyze_threshold = 107374182
+Set autovacuum_naptime = 322123
+Set autovacuum_vacuum_cost_delay = 94
+Set autovacuum_vacuum_cost_limit = 1499
+Set autovacuum_vacuum_scale_factor = 55.0
+Set autovacuum_vacuum_threshold = 1181116005
+Set backend_flush_after = 115
+Set bgwriter_delay = 9500
+Set bgwriter_flush_after = 89
+Set bgwriter_lru_maxpages = 150
+Set bgwriter_lru_multiplier = 6
+Set checkpoint_completion_target = 0.9500000000000001
+Set checkpoint_flush_after = 243
+Set checkpoint_timeout = 3064
+Set commit_delay = 5000
+Set commit_siblings = 550
+Set cursor_tuple_fraction = 0.9500000000000001
+Set deadlock_timeout = 1181116006
+Set default_statistics_target = 7500
+Set effective_cache_size = 107374183
+Set effective_io_concurrency = 650
+Set from_collapse_limit = 1610612735
+Set geqo_effort = 4
+Set geqo_generations = 107374182
+Set geqo_pool_size = 107374182
+Set geqo_seed = 0.9500000000000001
+Set geqo_threshold = 1395864371
+Set join_collapse_limit = 966367641
+Set maintenance_work_mem = 966368204
+Set temp_buffers = 483183875
+Set temp_file_limit = -1
+Set vacuum_cost_delay = 45
+Set vacuum_cost_limit = 500
+Set vacuum_cost_page_dirty = 4500
+Set vacuum_cost_page_hit = 4500
+Set vacuum_cost_page_miss = 500
+Set wal_writer_delay = 6500
+Set work_mem = 751619318
+Applied knobs successfully!
+Stopping PostgreSQL 14...
+Starting PostgreSQL 14...
+PostgreSQL 12 restarted successfully!
+Database restarted successfully after applying knobs.
+Step 2: Run OLAP workload
+Workload path: ./custom_olap_workloads/tpch_22.sql
+Loaded 22 queries, 1 threads
+----Executing workload with tpch_10_template
+Thread 0: Query 1 executed in 16.31s
+Thread 0: Query 2 executed in 4.13s
+Thread 0: Query 3 executed in 9.49s
+Thread 0: Query 4 executed in 2.32s
+Thread 0: Query 5 executed in 4.45s
+Thread 0: Query 6 executed in 2.62s
+Thread 0: Query 7 executed in 5.08s
+Thread 0: Query 8 executed in 3.15s
+Thread 0: Query 9 executed in 10.91s
+Thread 0: Query 10 executed in 3.99s
+Thread 0: Query 11 executed in 0.90s
+Thread 0: Query 12 executed in 5.97s
+Thread 0: Query 13 executed in 18.81s
+Thread 0: Query 14 executed in 3.01s
+Thread 0: Query 15 executed in 6.40s
+Thread 0: Query 16 executed in 2.12s
+Thread 0: Query 17 executed in 23.81s
+Thread 0: Query 18 executed in 50.55s
+Thread 0: Query 19 executed in 0.60s
+Thread 0: Query 20 executed in 24.55s
+Thread 0: Query 21 executed in 5.15s
+Thread 0: Query 22 executed in 0.54s
+
+==================================================
+Total queries: 22
+Total execution time: 204.85s
+Throughput: 0.11 queries/sec
+==================================================
+Configuration: {'max_wal_senders': 27, 'autovacuum_max_workers': 90, 'max_connections': 492, 'wal_buffers': 111411, 'shared_buffers': 1887445, 'autovacuum_analyze_scale_factor': 95.0, 'autovacuum_analyze_threshold': 107374182, 'autovacuum_naptime': 322123, 'autovacuum_vacuum_cost_delay': 94, 'autovacuum_vacuum_cost_limit': 1499, 'autovacuum_vacuum_scale_factor': 55.0, 'autovacuum_vacuum_threshold': 1181116005, 'backend_flush_after': 115, 'bgwriter_delay': 9500, 'bgwriter_flush_after': 89, 'bgwriter_lru_maxpages': 150, 'bgwriter_lru_multiplier': 6, 'checkpoint_completion_target': 0.9500000000000001, 'checkpoint_flush_after': 243, 'checkpoint_timeout': 3064, 'commit_delay': 5000, 'commit_siblings': 550, 'cursor_tuple_fraction': 0.9500000000000001, 'deadlock_timeout': 1181116006, 'default_statistics_target': 7500, 'effective_cache_size': 107374183, 'effective_io_concurrency': 650, 'from_collapse_limit': 1610612735, 'geqo_effort': 4, 'geqo_generations': 107374182, 'geqo_pool_size': 107374182, 'geqo_seed': 0.9500000000000001, 'geqo_threshold': 1395864371, 'join_collapse_limit': 966367641, 'maintenance_work_mem': 966368204, 'temp_buffers': 483183875, 'temp_file_limit': -1.0, 'vacuum_cost_delay': 45, 'vacuum_cost_limit': 500, 'vacuum_cost_page_dirty': 4500, 'vacuum_cost_page_hit': 4500, 'vacuum_cost_page_miss': 500, 'wal_writer_delay': 6500, 'work_mem': 751619318}, QPS: -204.8546543121338
+-----------------Total Time: -204.8546543121338--------------------
+Processing file: response_2.json
+Converted effective_cache_size: 20% to 30% to 536870912.5
+Converted effective_io_concurrency: 20% to 30% to 250.0
+Converted from_collapse_limit: 20% to 30% to 536870912.5
+Converted geqo_effort: 20% to 30% to 3.25
+Converted geqo_generations: 30% to 40% to 751619276.4499999
+Converted geqo_pool_size: 00% to 10% to 107374182.35
+Converted geqo_seed: 00% to 10% to 0.05
+Converted geqo_threshold: 80% to 90% to 1825361100.25
+Converted join_collapse_limit: 20% to 30% to 536870912.5
+Converted maintenance_work_mem: 90% to 100% to 2040109515.8500001
+Converted temp_buffers: 00% to 10% to 53687186.15
+Converted temp_file_limit: middle to 53687186.15
+Converted vacuum_cost_delay: 60% to 70% to 65.0
+Converted vacuum_cost_limit: 00% to 10% to 500.95
+Converted vacuum_cost_page_dirty: 90% to 100% to 9500.0
+Converted vacuum_cost_page_hit: 10% to 20% to 1500.0
+Converted vacuum_cost_page_miss: 30% to 40% to 3500.0
+Converted wal_writer_delay: 80% to 90% to 8500.15
+Converted work_mem: 60% to 70% to 1395864392.9500003
+Resetting PostgreSQL...
+📦 Removing corrupted postgresql.auto.conf...
+⏳ Waiting briefly...
+🔁 Restarting PostgreSQL using pg_ctlcluster...
+✅ PostgreSQL restarted successfully.
+PostgreSQL reset complete.
+Workload executor is called
+Step 1: Change the database knobs
+Appling configuration
+Change knob function called...
+Connecting to PostgreSQL at localhost:5432 with database tpch_10_template
+Set effective_cache_size = 536870912
+Set effective_io_concurrency = 250
+Set from_collapse_limit = 536870912
+Set geqo_effort = 3
+Set geqo_generations = 751619276
+Set geqo_pool_size = 107374182
+Set geqo_seed = 0.05
+Set geqo_threshold = 1825361100
+Set join_collapse_limit = 536870912
+Set maintenance_work_mem = 2040109515
+Set temp_buffers = 53687186
+Set temp_file_limit = -1
+Set vacuum_cost_delay = 65
+Set vacuum_cost_limit = 500
+Set vacuum_cost_page_dirty = 9500
+Set vacuum_cost_page_hit = 1500
+Set vacuum_cost_page_miss = 3500
+Set wal_writer_delay = 8500
+Set work_mem = 1395864392
+Applied knobs successfully!
+Stopping PostgreSQL 14...
+Starting PostgreSQL 14...
+PostgreSQL 12 restarted successfully!
+Database restarted successfully after applying knobs.
+Step 2: Run OLAP workload
+Workload path: ./custom_olap_workloads/tpch_22.sql
+Loaded 22 queries, 1 threads
+----Executing workload with tpch_10_template
+Thread 0: Query 1 executed in 36.85s
+Thread 0: Query 2 executed in 10.94s
+Thread 0: Query 3 executed in 14.17s
+Thread 0: Query 4 executed in 1.76s
+Thread 0: Query 5 executed in 7.00s
+Thread 0: Query 6 executed in 2.43s
+Thread 0: Query 7 executed in 7.32s
+Thread 0: Query 8 executed in 10.21s
+Thread 0: Query 9 executed in 10.51s
+Thread 0: Query 10 executed in 4.04s
+Thread 0: Query 11 executed in 1.82s
+Thread 0: Query 12 executed in 5.08s
+Thread 0: Query 13 executed in 17.58s
+Thread 0: Query 14 executed in 2.90s
+Thread 0: Query 15 executed in 6.29s
+Thread 0: Query 16 executed in 2.82s
+Thread 0: Query 17 executed in 23.23s
+Thread 0: Query 18 executed in 46.41s
+Thread 0: Query 19 executed in 0.44s
+Thread 0: Query 20 executed in 22.79s
+Thread 0: Query 21 executed in 5.27s
+Thread 0: Query 22 executed in 0.55s
+
+==================================================
+Total queries: 22
+Total execution time: 240.41s
+Throughput: 0.09 queries/sec
+==================================================
+Configuration: {'effective_cache_size': 536870912, 'effective_io_concurrency': 250, 'from_collapse_limit': 536870912, 'geqo_effort': 3, 'geqo_generations': 751619276, 'geqo_pool_size': 107374182, 'geqo_seed': 0.05, 'geqo_threshold': 1825361100, 'join_collapse_limit': 536870912, 'maintenance_work_mem': 2040109515, 'temp_buffers': 53687186, 'temp_file_limit': -1.0, 'vacuum_cost_delay': 65, 'vacuum_cost_limit': 500, 'vacuum_cost_page_dirty': 9500, 'vacuum_cost_page_hit': 1500, 'vacuum_cost_page_miss': 3500, 'wal_writer_delay': 8500, 'work_mem': 1395864392}, QPS: -240.40965723991394
+-----------------Total Time: -240.40965723991394--------------------
+Processing file: response_1.json
+Warning: disk_writer_delay not found in knob details, skipping...
+Warning: disk_writer_flush_after not found in knob details, skipping...
+Warning: disk_writer_lru_maxpages not found in knob details, skipping...
+Converted bgwriter_lru_multiplier: 50% to 60% to 5.5
+Converted checkpoint_completion_target: 00% to 10% to 0.05
+Converted checkpoint_flush_after: 20% to 30% to 64.0
+Converted checkpoint_timeout: 20% to 30% to 922.5
+Converted commit_delay: 60% to 70% to 65000.0
+Converted commit_siblings: 30% to 40% to 350.0
+Converted cursor_tuple_fraction: 00% to 10% to 0.05
+Converted deadlock_timeout: 50% to 60% to 1181116006.3
+Converted default_statistics_target: 00% to 10% to 500.95
+Converted effective_cache_size: 50% to 60% to 1181116006.3
+Converted effective_io_concurrency: 50% to 60% to 550.0
+Converted from_collapse_limit: 00% to 10% to 107374183.3
+Converted geqo_effort: 10% to 20% to 2.35
+Converted geqo_generations: 50% to 60% to 1181116005.85
+Converted geqo_pool_size: 90% to 100% to 2040109464.6499999
+Converted geqo_seed: 00% to 10% to 0.05
+Converted geqo_threshold: 10% to 20% to 322122548.75
+Converted join_collapse_limit: 50% to 60% to 1181116006.3
+Converted maintenance_work_mem: 70% to 80% to 1610612991.2500002
+Converted temp_buffers: 60% to 70% to 697932219.9499999
+Converted temp_file_limit: middle to 697932219.9499999
+Converted vacuum_cost_delay: 90% to 100% to 95.0
+Converted vacuum_cost_limit: 30% to 40% to 3500.6499999999996
+Converted vacuum_cost_page_dirty: 90% to 100% to 9500.0
+Converted vacuum_cost_page_hit: 00% to 10% to 500.0
+Converted vacuum_cost_page_miss: 90% to 100% to 9500.0
+Converted wal_writer_delay: 10% to 20% to 1500.85
+Converted work_mem: 10% to 20% to 322122601.45000005
+Resetting PostgreSQL...
+📦 Removing corrupted postgresql.auto.conf...
+⏳ Waiting briefly...
+🔁 Restarting PostgreSQL using pg_ctlcluster...
+✅ PostgreSQL restarted successfully.
+PostgreSQL reset complete.
+Workload executor is called
+Step 1: Change the database knobs
+Appling configuration
+Change knob function called...
+Connecting to PostgreSQL at localhost:5432 with database tpch_10_template
+Set bgwriter_lru_multiplier = 5
+Set checkpoint_completion_target = 0.05
+Set checkpoint_flush_after = 64
+Set checkpoint_timeout = 922
+Set commit_delay = 65000
+Set commit_siblings = 350
+Set cursor_tuple_fraction = 0.05
+Set deadlock_timeout = 1181116006
+Set default_statistics_target = 500
+Set effective_cache_size = 1181116006
+Set effective_io_concurrency = 550
+Set from_collapse_limit = 107374183
+Set geqo_effort = 2
+Set geqo_generations = 1181116005
+Set geqo_pool_size = 2040109464
+Set geqo_seed = 0.05
+Set geqo_threshold = 322122548
+Set join_collapse_limit = 1181116006
+Set maintenance_work_mem = 1610612991
+Set temp_buffers = 697932219
+Set temp_file_limit = -1
+Set vacuum_cost_delay = 95
+Set vacuum_cost_limit = 3500
+Set vacuum_cost_page_dirty = 9500
+Set vacuum_cost_page_hit = 500
+Set vacuum_cost_page_miss = 9500
+Set wal_writer_delay = 1500
+Set work_mem = 322122601
+Applied knobs successfully!
+Stopping PostgreSQL 14...
+Starting PostgreSQL 14...
+PostgreSQL 12 restarted successfully!
+Database restarted successfully after applying knobs.
+Step 2: Run OLAP workload
+Workload path: ./custom_olap_workloads/tpch_22.sql
+Loaded 22 queries, 1 threads
+----Executing workload with tpch_10_template
+Thread 0: Query 1 executed in 15.77s
+Thread 0: Query 2 executed in 3.98s
+Thread 0: Query 3 executed in 4.50s
+Thread 0: Query 4 executed in 1.76s
+Thread 0: Query 5 executed in 6.70s
+Thread 0: Query 6 executed in 2.43s
+Thread 0: Query 7 executed in 7.08s
+Thread 0: Query 8 executed in 3.00s
+Thread 0: Query 9 executed in 10.12s
+Thread 0: Query 10 executed in 3.91s
+Thread 0: Query 11 executed in 1.83s
+Thread 0: Query 12 executed in 5.09s
+Thread 0: Query 13 executed in 18.12s
+Thread 0: Query 14 executed in 2.85s
+Thread 0: Query 15 executed in 6.13s
+Thread 0: Query 16 executed in 1.98s
+Thread 0: Query 17 executed in 23.10s
+Thread 0: Query 18 executed in 45.75s
+Thread 0: Query 19 executed in 0.41s
+Thread 0: Query 20 executed in 22.26s
+Thread 0: Query 21 executed in 5.20s
+Thread 0: Query 22 executed in 0.53s
+
+==================================================
+Total queries: 22
+Total execution time: 192.52s
+Throughput: 0.11 queries/sec
+==================================================
+Configuration: {'bgwriter_lru_multiplier': 5, 'checkpoint_completion_target': 0.05, 'checkpoint_flush_after': 64, 'checkpoint_timeout': 922, 'commit_delay': 65000, 'commit_siblings': 350, 'cursor_tuple_fraction': 0.05, 'deadlock_timeout': 1181116006, 'default_statistics_target': 500, 'effective_cache_size': 1181116006, 'effective_io_concurrency': 550, 'from_collapse_limit': 107374183, 'geqo_effort': 2, 'geqo_generations': 1181116005, 'geqo_pool_size': 2040109464, 'geqo_seed': 0.05, 'geqo_threshold': 322122548, 'join_collapse_limit': 1181116006, 'maintenance_work_mem': 1610612991, 'temp_buffers': 697932219, 'temp_file_limit': -1.0, 'vacuum_cost_delay': 95, 'vacuum_cost_limit': 3500, 'vacuum_cost_page_dirty': 9500, 'vacuum_cost_page_hit': 500, 'vacuum_cost_page_miss': 9500, 'wal_writer_delay': 1500, 'work_mem': 322122601}, QPS: -192.52240920066833
+-----------------Total Time: -192.52240920066833--------------------
+Processing file: response_3.json
+Converted max_wal_senders: 30% to 40% to 17.5
+Converted autovacuum_max_workers: 00% to 10% to 10.95
+Converted max_connections: 00% to 10% to 197.5
+Converted wal_buffers: 30% to 40% to 45874.549999999996
+Converted shared_buffers: 00% to 10% to 209730.4
+Converted autovacuum_analyze_scale_factor: 00% to 10% to 5.0
+Converted autovacuum_analyze_threshold: 20% to 30% to 536870911.75
+Converted autovacuum_naptime: 70% to 80% to 1610612.5000000002
+Converted autovacuum_vacuum_cost_delay: 50% to 60% to 54.55
+Converted autovacuum_vacuum_cost_limit: 00% to 10% to 499.05
+Converted autovacuum_vacuum_scale_factor: 40% to 50% to 45.0
+Converted autovacuum_vacuum_threshold: 20% to 30% to 536870911.75
+Converted backend_flush_after: 00% to 10% to 12.8
+Converted bgwriter_delay: 20% to 30% to 2507.5
+Converted bgwriter_flush_after: 00% to 10% to 12.8
+Converted bgwriter_lru_maxpages: 00% to 10% to 50.0
+Converted bgwriter_lru_multiplier: 60% to 70% to 6.5
+Converted checkpoint_completion_target: 00% to 10% to 0.05
+Converted checkpoint_flush_after: 00% to 10% to 12.8
+Converted checkpoint_timeout: 30% to 40% to 1279.5
+Converted commit_delay: 00% to 10% to 5000.0
+Converted commit_siblings: 00% to 10% to 50.0
+Converted cursor_tuple_fraction: 90% to 100% to 0.9500000000000001
+Converted deadlock_timeout: 00% to 10% to 107374183.3
+Converted default_statistics_target: 30% to 40% to 3500.6499999999996
+Converted effective_cache_size: 00% to 10% to 107374183.3
+Converted effective_io_concurrency: 00% to 10% to 50.0
+Converted from_collapse_limit: 00% to 10% to 107374183.3
+Converted geqo_effort: 10% to 20% to 2.35
+Converted geqo_generations: 40% to 50% to 966367641.15
+Converted geqo_pool_size: 00% to 10% to 107374182.35
+Converted geqo_seed: 00% to 10% to 0.05
+Converted geqo_threshold: 70% to 80% to 1610612735.75
+Converted join_collapse_limit: 00% to 10% to 107374183.3
+Converted maintenance_work_mem: 10% to 20% to 322123417.45000005
+Converted temp_buffers: 00% to 10% to 53687186.15
+Converted temp_file_limit: middle to 53687186.15
+Converted vacuum_cost_delay: 40% to 50% to 45.0
+Converted vacuum_cost_limit: 00% to 10% to 500.95
+Converted vacuum_cost_page_dirty: 00% to 10% to 500.0
+Converted vacuum_cost_page_hit: 00% to 10% to 500.0
+Converted vacuum_cost_page_miss: 00% to 10% to 500.0
+Converted wal_writer_delay: 00% to 10% to 500.95
+Converted work_mem: 30% to 40% to 751619318.0500001
+Resetting PostgreSQL...
+📦 Removing corrupted postgresql.auto.conf...
+⏳ Waiting briefly...
+🔁 Restarting PostgreSQL using pg_ctlcluster...
+✅ PostgreSQL restarted successfully.
+PostgreSQL reset complete.
+Workload executor is called
+Step 1: Change the database knobs
+Appling configuration
+Change knob function called...
+Connecting to PostgreSQL at localhost:5432 with database tpch_10_template
+Set max_wal_senders = 17
+Set autovacuum_max_workers = 10
+Set max_connections = 197
+Set wal_buffers = 45874
+Set shared_buffers = 209730
+Set autovacuum_analyze_scale_factor = 5.0
+Set autovacuum_analyze_threshold = 536870911
+Set autovacuum_naptime = 1610612
+Set autovacuum_vacuum_cost_delay = 54
+Set autovacuum_vacuum_cost_limit = 499
+Set autovacuum_vacuum_scale_factor = 45.0
+Set autovacuum_vacuum_threshold = 536870911
+Set backend_flush_after = 12
+Set bgwriter_delay = 2507
+Set bgwriter_flush_after = 12
+Set bgwriter_lru_maxpages = 50
+Set bgwriter_lru_multiplier = 6
+Set checkpoint_completion_target = 0.05
+Set checkpoint_flush_after = 12
+Set checkpoint_timeout = 1279
+Set commit_delay = 5000
+Set commit_siblings = 50
+Set cursor_tuple_fraction = 0.9500000000000001
+Set deadlock_timeout = 107374183
+Set default_statistics_target = 3500
+Set effective_cache_size = 107374183
+Set effective_io_concurrency = 50
+Set from_collapse_limit = 107374183
+Set geqo_effort = 2
+Set geqo_generations = 966367641
+Set geqo_pool_size = 107374182
+Set geqo_seed = 0.05
+Set geqo_threshold = 1610612735
+Set join_collapse_limit = 107374183
+Set maintenance_work_mem = 322123417
+Set temp_buffers = 53687186
+Set temp_file_limit = -1
+Set vacuum_cost_delay = 45
+Set vacuum_cost_limit = 500
+Set vacuum_cost_page_dirty = 500
+Set vacuum_cost_page_hit = 500
+Set vacuum_cost_page_miss = 500
+Set wal_writer_delay = 500
+Set work_mem = 751619318
+Applied knobs successfully!
+Stopping PostgreSQL 14...
+Starting PostgreSQL 14...
+PostgreSQL 12 restarted successfully!
+Database restarted successfully after applying knobs.
+Step 2: Run OLAP workload
+Workload path: ./custom_olap_workloads/tpch_22.sql
+Loaded 22 queries, 1 threads
+----Executing workload with tpch_10_template
+Thread 0: Query 1 executed in 15.82s
+Thread 0: Query 2 executed in 4.02s
+Thread 0: Query 3 executed in 4.96s
+Thread 0: Query 4 executed in 2.09s
+Thread 0: Query 5 executed in 5.70s
+Thread 0: Query 6 executed in 2.50s
+Thread 0: Query 7 executed in 6.92s
+Thread 0: Query 8 executed in 2.91s
+Thread 0: Query 9 executed in 10.23s
+Thread 0: Query 10 executed in 4.32s
+Thread 0: Query 11 executed in 1.27s
+Thread 0: Query 12 executed in 5.04s
+Thread 0: Query 13 executed in 17.74s
+Thread 0: Query 14 executed in 2.94s
+Thread 0: Query 15 executed in 6.10s
+Thread 0: Query 16 executed in 2.03s
+Thread 0: Query 17 executed in 23.46s
+Thread 0: Query 18 executed in 46.20s
+Thread 0: Query 19 executed in 0.56s
+Thread 0: Query 20 executed in 22.28s
+Thread 0: Query 21 executed in 5.43s
+Thread 0: Query 22 executed in 0.63s
+
+==================================================
+Total queries: 22
+Total execution time: 193.18s
+Throughput: 0.11 queries/sec
+==================================================
+Configuration: {'max_wal_senders': 17, 'autovacuum_max_workers': 10, 'max_connections': 197, 'wal_buffers': 45874, 'shared_buffers': 209730, 'autovacuum_analyze_scale_factor': 5.0, 'autovacuum_analyze_threshold': 536870911, 'autovacuum_naptime': 1610612, 'autovacuum_vacuum_cost_delay': 54, 'autovacuum_vacuum_cost_limit': 499, 'autovacuum_vacuum_scale_factor': 45.0, 'autovacuum_vacuum_threshold': 536870911, 'backend_flush_after': 12, 'bgwriter_delay': 2507, 'bgwriter_flush_after': 12, 'bgwriter_lru_maxpages': 50, 'bgwriter_lru_multiplier': 6, 'checkpoint_completion_target': 0.05, 'checkpoint_flush_after': 12, 'checkpoint_timeout': 1279, 'commit_delay': 5000, 'commit_siblings': 50, 'cursor_tuple_fraction': 0.9500000000000001, 'deadlock_timeout': 107374183, 'default_statistics_target': 3500, 'effective_cache_size': 107374183, 'effective_io_concurrency': 50, 'from_collapse_limit': 107374183, 'geqo_effort': 2, 'geqo_generations': 966367641, 'geqo_pool_size': 107374182, 'geqo_seed': 0.05, 'geqo_threshold': 1610612735, 'join_collapse_limit': 107374183, 'maintenance_work_mem': 322123417, 'temp_buffers': 53687186, 'temp_file_limit': -1.0, 'vacuum_cost_delay': 45, 'vacuum_cost_limit': 500, 'vacuum_cost_page_dirty': 500, 'vacuum_cost_page_hit': 500, 'vacuum_cost_page_miss': 500, 'wal_writer_delay': 500, 'work_mem': 751619318}, QPS: -193.17652535438538
+-----------------Total Time: -193.17652535438538--------------------
+Processing file: response_8.json
+Converted max_wal_senders: 30% to 40% to 17.5
+Converted autovacuum_max_workers: 00% to 10% to 10.95
+Converted max_connections: 00% to 10% to 197.5
+Converted wal_buffers: 00% to 10% to 6552.65
+Converted shared_buffers: 00% to 10% to 209730.4
+Converted autovacuum_analyze_scale_factor: 70% to 80% to 75.0
+Converted autovacuum_analyze_threshold: 00% to 10% to 107374182.35
+Converted autovacuum_naptime: 70% to 80% to 1610612.5000000002
+Converted autovacuum_vacuum_cost_delay: 10% to 20% to 14.149999999999999
+Converted autovacuum_vacuum_cost_limit: 00% to 10% to 499.05
+Converted autovacuum_vacuum_scale_factor: 00% to 10% to 5.0
+Converted autovacuum_vacuum_threshold: 00% to 10% to 107374182.35
+Converted backend_flush_after: 00% to 10% to 12.8
+Converted bgwriter_delay: 10% to 20% to 1508.5
+Converted bgwriter_flush_after: 50% to 60% to 140.8
+Converted bgwriter_lru_maxpages: 10% to 20% to 150.0
+Converted bgwriter_lru_multiplier: 20% to 30% to 2.5
+Converted checkpoint_completion_target: 90% to 100% to 0.9500000000000001
+Converted checkpoint_flush_after: 50% to 60% to 140.8
+Converted checkpoint_timeout: 00% to 10% to 208.5
+Converted commit_delay: 00% to 10% to 5000.0
+Converted commit_siblings: 00% to 10% to 50.0
+Converted cursor_tuple_fraction: 90% to 100% to 0.9500000000000001
+Converted deadlock_timeout: 00% to 10% to 107374183.3
+Converted default_statistics_target: 00% to 10% to 500.95
+Converted effective_cache_size: 00% to 10% to 107374183.3
+Converted effective_io_concurrency: 80% to 90% to 850.0
+Converted from_collapse_limit: 00% to 10% to 107374183.3
+Converted geqo_effort: 20% to 30% to 3.25
+Converted geqo_generations: 00% to 10% to 107374182.35
+Converted geqo_pool_size: 00% to 10% to 107374182.35
+Converted geqo_seed: 00% to 10% to 0.05
+Converted geqo_threshold: 00% to 10% to 107374184.25
+Converted join_collapse_limit: 00% to 10% to 107374183.3
+Converted maintenance_work_mem: 00% to 10% to 107375155.15
+Converted temp_buffers: 00% to 10% to 53687186.15
+Converted temp_file_limit: middle to 53687186.15
+Converted vacuum_cost_delay: 00% to 10% to 5.0
+Converted vacuum_cost_limit: 00% to 10% to 500.95
+Converted vacuum_cost_page_dirty: 00% to 10% to 500.0
+Converted vacuum_cost_page_hit: 00% to 10% to 500.0
+Converted vacuum_cost_page_miss: 00% to 10% to 500.0
+Converted wal_writer_delay: 00% to 10% to 500.95
+Converted work_mem: 00% to 10% to 107374243.15
+Resetting PostgreSQL...
+📦 Removing corrupted postgresql.auto.conf...
+⏳ Waiting briefly...
+🔁 Restarting PostgreSQL using pg_ctlcluster...
+✅ PostgreSQL restarted successfully.
+PostgreSQL reset complete.
+Workload executor is called
+Step 1: Change the database knobs
+Appling configuration
+Change knob function called...
+Connecting to PostgreSQL at localhost:5432 with database tpch_10_template
+Set max_wal_senders = 17
+Set autovacuum_max_workers = 10
+Set max_connections = 197
+Set wal_buffers = 6552
+Set shared_buffers = 209730
+Set autovacuum_analyze_scale_factor = 75.0
+Set autovacuum_analyze_threshold = 107374182
+Set autovacuum_naptime = 1610612
+Set autovacuum_vacuum_cost_delay = 14
+Set autovacuum_vacuum_cost_limit = 499
+Set autovacuum_vacuum_scale_factor = 5.0
+Set autovacuum_vacuum_threshold = 107374182
+Set backend_flush_after = 12
+Set bgwriter_delay = 1508
+Set bgwriter_flush_after = 140
+Set bgwriter_lru_maxpages = 150
+Set bgwriter_lru_multiplier = 2
+Set checkpoint_completion_target = 0.9500000000000001
+Set checkpoint_flush_after = 140
+Set checkpoint_timeout = 208
+Set commit_delay = 5000
+Set commit_siblings = 50
+Set cursor_tuple_fraction = 0.9500000000000001
+Set deadlock_timeout = 107374183
+Set default_statistics_target = 500
+Set effective_cache_size = 107374183
+Set effective_io_concurrency = 850
+Set from_collapse_limit = 107374183
+Set geqo_effort = 3
+Set geqo_generations = 107374182
+Set geqo_pool_size = 107374182
+Set geqo_seed = 0.05
+Set geqo_threshold = 107374184
+Set join_collapse_limit = 107374183
+Set maintenance_work_mem = 107375155
+Set temp_buffers = 53687186
+Set temp_file_limit = -1
+Set vacuum_cost_delay = 5
+Set vacuum_cost_limit = 500
+Set vacuum_cost_page_dirty = 500
+Set vacuum_cost_page_hit = 500
+Set vacuum_cost_page_miss = 500
+Set wal_writer_delay = 500
+Set work_mem = 107374243
+Applied knobs successfully!
+Stopping PostgreSQL 14...
+Starting PostgreSQL 14...
+PostgreSQL 12 restarted successfully!
+Database restarted successfully after applying knobs.
+Step 2: Run OLAP workload
+Workload path: ./custom_olap_workloads/tpch_22.sql
+Loaded 22 queries, 1 threads
+----Executing workload with tpch_10_template
+Thread 0: Query 1 executed in 15.75s
+Thread 0: Query 2 executed in 4.01s
+Thread 0: Query 3 executed in 4.85s
+Thread 0: Query 4 executed in 2.07s
+Thread 0: Query 5 executed in 5.73s
+Thread 0: Query 6 executed in 2.51s
+Thread 0: Query 7 executed in 6.95s
+Thread 0: Query 8 executed in 2.85s
+Thread 0: Query 9 executed in 10.16s
+Thread 0: Query 10 executed in 4.37s
+Thread 0: Query 11 executed in 1.35s
+Thread 0: Query 12 executed in 5.08s
+Thread 0: Query 13 executed in 17.88s
+Thread 0: Query 14 executed in 3.02s
+Thread 0: Query 15 executed in 6.33s
+Thread 0: Query 16 executed in 2.04s
+Thread 0: Query 17 executed in 23.53s
+Thread 0: Query 18 executed in 46.76s
+Thread 0: Query 19 executed in 0.55s
+Thread 0: Query 20 executed in 22.55s
+Thread 0: Query 21 executed in 5.54s
+Thread 0: Query 22 executed in 0.63s
+
+==================================================
+Total queries: 22
+Total execution time: 194.52s
+Throughput: 0.11 queries/sec
+==================================================
+Configuration: {'max_wal_senders': 17, 'autovacuum_max_workers': 10, 'max_connections': 197, 'wal_buffers': 6552, 'shared_buffers': 209730, 'autovacuum_analyze_scale_factor': 75.0, 'autovacuum_analyze_threshold': 107374182, 'autovacuum_naptime': 1610612, 'autovacuum_vacuum_cost_delay': 14, 'autovacuum_vacuum_cost_limit': 499, 'autovacuum_vacuum_scale_factor': 5.0, 'autovacuum_vacuum_threshold': 107374182, 'backend_flush_after': 12, 'bgwriter_delay': 1508, 'bgwriter_flush_after': 140, 'bgwriter_lru_maxpages': 150, 'bgwriter_lru_multiplier': 2, 'checkpoint_completion_target': 0.9500000000000001, 'checkpoint_flush_after': 140, 'checkpoint_timeout': 208, 'commit_delay': 5000, 'commit_siblings': 50, 'cursor_tuple_fraction': 0.9500000000000001, 'deadlock_timeout': 107374183, 'default_statistics_target': 500, 'effective_cache_size': 107374183, 'effective_io_concurrency': 850, 'from_collapse_limit': 107374183, 'geqo_effort': 3, 'geqo_generations': 107374182, 'geqo_pool_size': 107374182, 'geqo_seed': 0.05, 'geqo_threshold': 107374184, 'join_collapse_limit': 107374183, 'maintenance_work_mem': 107375155, 'temp_buffers': 53687186, 'temp_file_limit': -1.0, 'vacuum_cost_delay': 5, 'vacuum_cost_limit': 500, 'vacuum_cost_page_dirty': 500, 'vacuum_cost_page_hit': 500, 'vacuum_cost_page_miss': 500, 'wal_writer_delay': 500, 'work_mem': 107374243}, QPS: -194.520738363266
+-----------------Total Time: -194.520738363266--------------------
+Processing file: response_4.json
+Warning: disk_page_dirty not found in knob details, skipping...
+Converted effective_cache_size: 20% to 30% to 536870912.5
+Converted effective_io_concurrency: 00% to 10% to 50.0
+Converted from_collapse_limit: 00% to 10% to 107374183.3
+Converted geqo_effort: 80% to 90% to 8.65
+Converted geqo_generations: 10% to 20% to 322122547.04999995
+Converted geqo_pool_size: 30% to 40% to 751619276.4499999
+Converted geqo_seed: 00% to 10% to 0.05
+Converted geqo_threshold: 00% to 10% to 107374184.25
+Converted join_collapse_limit: 70% to 80% to 1610612735.5
+Converted maintenance_work_mem: 10% to 20% to 322123417.45000005
+Converted temp_buffers: 60% to 70% to 697932219.9499999
+Converted temp_file_limit: middle to 697932219.9499999
+Converted vacuum_cost_delay: 90% to 100% to 95.0
+Converted vacuum_cost_limit: 70% to 80% to 7500.25
+Converted vacuum_cost_page_dirty: 00% to 10% to 500.0
+Converted vacuum_cost_page_hit: 80% to 90% to 8500.0
+Converted vacuum_cost_page_miss: 60% to 70% to 6500.0
+Converted wal_writer_delay: 70% to 80% to 7500.25
+Converted work_mem: 10% to 20% to 322122601.45000005
+Resetting PostgreSQL...
+📦 Removing corrupted postgresql.auto.conf...
+⏳ Waiting briefly...
+🔁 Restarting PostgreSQL using pg_ctlcluster...
+✅ PostgreSQL restarted successfully.
+PostgreSQL reset complete.
+Workload executor is called
+Step 1: Change the database knobs
+Appling configuration
+Change knob function called...
+Connecting to PostgreSQL at localhost:5432 with database tpch_10_template
+Set effective_cache_size = 536870912
+Set effective_io_concurrency = 50
+Set from_collapse_limit = 107374183
+Set geqo_effort = 8
+Set geqo_generations = 322122547
+Set geqo_pool_size = 751619276
+Set geqo_seed = 0.05
+Set geqo_threshold = 107374184
+Set join_collapse_limit = 1610612735
+Set maintenance_work_mem = 322123417
+Set temp_buffers = 697932219
+Set temp_file_limit = -1
+Set vacuum_cost_delay = 95
+Set vacuum_cost_limit = 7500
+Set vacuum_cost_page_dirty = 500
+Set vacuum_cost_page_hit = 8500
+Set vacuum_cost_page_miss = 6500
+Set wal_writer_delay = 7500
+Set work_mem = 322122601
+Applied knobs successfully!
+Stopping PostgreSQL 14...
+Starting PostgreSQL 14...
+PostgreSQL 12 restarted successfully!
+Database restarted successfully after applying knobs.
+Step 2: Run OLAP workload
+Workload path: ./custom_olap_workloads/tpch_22.sql
+Loaded 22 queries, 1 threads
+----Executing workload with tpch_10_template
+Thread 0: Query 1 executed in 15.89s
+Thread 0: Query 2 executed in 4.03s
+Thread 0: Query 3 executed in 4.53s
+Thread 0: Query 4 executed in 1.75s
+Thread 0: Query 5 executed in 6.59s
+Thread 0: Query 6 executed in 2.44s
+Thread 0: Query 7 executed in 7.19s
+Thread 0: Query 8 executed in 2.90s
+Thread 0: Query 9 executed in 10.30s
+Thread 0: Query 10 executed in 4.02s
+Thread 0: Query 11 executed in 1.86s
+Thread 0: Query 12 executed in 5.10s
+Thread 0: Query 13 executed in 17.76s
+Thread 0: Query 14 executed in 2.90s
+Thread 0: Query 15 executed in 6.04s
+Thread 0: Query 16 executed in 1.97s
+Thread 0: Query 17 executed in 23.71s
+Thread 0: Query 18 executed in 45.92s
+Thread 0: Query 19 executed in 0.44s
+Thread 0: Query 20 executed in 22.66s
+Thread 0: Query 21 executed in 5.30s
+Thread 0: Query 22 executed in 0.55s
+
+==================================================
+Total queries: 22
+Total execution time: 193.84s
+Throughput: 0.11 queries/sec
+==================================================
+Configuration: {'effective_cache_size': 536870912, 'effective_io_concurrency': 50, 'from_collapse_limit': 107374183, 'geqo_effort': 8, 'geqo_generations': 322122547, 'geqo_pool_size': 751619276, 'geqo_seed': 0.05, 'geqo_threshold': 107374184, 'join_collapse_limit': 1610612735, 'maintenance_work_mem': 322123417, 'temp_buffers': 697932219, 'temp_file_limit': -1.0, 'vacuum_cost_delay': 95, 'vacuum_cost_limit': 7500, 'vacuum_cost_page_dirty': 500, 'vacuum_cost_page_hit': 8500, 'vacuum_cost_page_miss': 6500, 'wal_writer_delay': 7500, 'work_mem': 322122601}, QPS: -193.84466195106506
+-----------------Total Time: -193.84466195106506--------------------
+Processing file: response_5.json
+Converted effective_cache_size: 50% to 60% to 1181116006.3
+Converted effective_io_concurrency: 80% to 90% to 850.0
+Converted from_collapse_limit: 30% to 40% to 751619277.0999999
+Converted geqo_effort: 20% to 30% to 3.25
+Converted geqo_generations: 80% to 90% to 1825361099.9499998
+Converted geqo_pool_size: 50% to 60% to 1181116005.85
+Converted geqo_seed: 00% to 10% to 0.05
+Converted geqo_threshold: 60% to 70% to 1395864371.25
+Converted join_collapse_limit: 20% to 30% to 536870912.5
+Converted maintenance_work_mem: 10% to 20% to 322123417.45000005
+Converted temp_buffers: 10% to 20% to 161061358.45
+Converted temp_file_limit: middle to 161061358.45
+Converted vacuum_cost_delay: 40% to 50% to 45.0
+Converted vacuum_cost_limit: 00% to 10% to 500.95
+Converted vacuum_cost_page_dirty: 50% to 60% to 5500.0
+Converted vacuum_cost_page_hit: 70% to 80% to 7500.0
+Converted vacuum_cost_page_miss: 40% to 50% to 4500.0
+Converted wal_writer_delay: 40% to 50% to 4500.55
+Converted work_mem: 90% to 100% to 2040109467.8500001
+Resetting PostgreSQL...
+📦 Removing corrupted postgresql.auto.conf...
+⏳ Waiting briefly...
+🔁 Restarting PostgreSQL using pg_ctlcluster...
+✅ PostgreSQL restarted successfully.
+PostgreSQL reset complete.
+Workload executor is called
+Step 1: Change the database knobs
+Appling configuration
+Change knob function called...
+Connecting to PostgreSQL at localhost:5432 with database tpch_10_template
+Set effective_cache_size = 1181116006
+Set effective_io_concurrency = 850
+Set from_collapse_limit = 751619277
+Set geqo_effort = 3
+Set geqo_generations = 1825361099
+Set geqo_pool_size = 1181116005
+Set geqo_seed = 0.05
+Set geqo_threshold = 1395864371
+Set join_collapse_limit = 536870912
+Set maintenance_work_mem = 322123417
+Set temp_buffers = 161061358
+Set temp_file_limit = -1
+Set vacuum_cost_delay = 45
+Set vacuum_cost_limit = 500
+Set vacuum_cost_page_dirty = 5500
+Set vacuum_cost_page_hit = 7500
+Set vacuum_cost_page_miss = 4500
+Set wal_writer_delay = 4500
+Set work_mem = 2040109467
+Applied knobs successfully!
+Stopping PostgreSQL 14...
+Starting PostgreSQL 14...
+PostgreSQL 12 restarted successfully!
+Database restarted successfully after applying knobs.
+Step 2: Run OLAP workload
+Workload path: ./custom_olap_workloads/tpch_22.sql
+Loaded 22 queries, 1 threads
+----Executing workload with tpch_10_template
+Thread 0: Query 1 executed in 15.78s
+Thread 0: Query 2 executed in 3.97s
+Thread 0: Query 3 executed in 4.38s
+Thread 0: Query 4 executed in 1.72s
+Thread 0: Query 5 executed in 6.46s
+Thread 0: Query 6 executed in 2.41s
+Thread 0: Query 7 executed in 6.96s
+Thread 0: Query 8 executed in 2.88s
+Thread 0: Query 9 executed in 10.19s
+Thread 0: Query 10 executed in 3.92s
+Thread 0: Query 11 executed in 1.79s
+Thread 0: Query 12 executed in 4.97s
+Thread 0: Query 13 executed in 17.79s
+Thread 0: Query 14 executed in 2.83s
+Thread 0: Query 15 executed in 6.06s
+Thread 0: Query 16 executed in 2.02s
+Thread 0: Query 17 executed in 23.34s
+Thread 0: Query 18 executed in 46.50s
+Thread 0: Query 19 executed in 0.44s
+Thread 0: Query 20 executed in 22.88s
+Thread 0: Query 21 executed in 5.13s
+Thread 0: Query 22 executed in 0.53s
+
+==================================================
+Total queries: 22
+Total execution time: 192.94s
+Throughput: 0.11 queries/sec
+==================================================
+Configuration: {'effective_cache_size': 1181116006, 'effective_io_concurrency': 850, 'from_collapse_limit': 751619277, 'geqo_effort': 3, 'geqo_generations': 1825361099, 'geqo_pool_size': 1181116005, 'geqo_seed': 0.05, 'geqo_threshold': 1395864371, 'join_collapse_limit': 536870912, 'maintenance_work_mem': 322123417, 'temp_buffers': 161061358, 'temp_file_limit': -1.0, 'vacuum_cost_delay': 45, 'vacuum_cost_limit': 500, 'vacuum_cost_page_dirty': 5500, 'vacuum_cost_page_hit': 7500, 'vacuum_cost_page_miss': 4500, 'wal_writer_delay': 4500, 'work_mem': 2040109467}, QPS: -192.939866065979
+-----------------Total Time: -192.939866065979--------------------
+End time: 2026-01-21 02:31:50
+Unix End time: 1768962710.8921833
+Duration: 1897.46 seconds
