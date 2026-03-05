@@ -15,7 +15,7 @@ def main():
             self.password = "123456"     
     
     # Create test workload file if it doesn't exist
-    workload_path = "../olap_workloads/tpch_1.wg"
+    workload_path = "../custom_olap_workloads/tpch_1.wg"
     
     # Create database instance
     db = TestDB()

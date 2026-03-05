@@ -17,13 +17,13 @@ if __name__ == '__main__':
     args['tuning_config']['offline_sample'] += cmd.host
     print(args)
 
-    all = os.listdir('./olap_workloads')
+    all = os.listdir('./custom_olap_workloads')
     workload_type = 'tpch'
     workloads = [i for i in all if i.startswith(workload_type)]
 
     for idx in range(0, 1):
         print("Begin tuning for workload: ", idx)
-        args['benchmark_config']['workload_path'] = './olap_workloads/' + workloads[idx]
+        args['benchmark_config']['workload_path'] = './custom_olap_workloads/' + workloads[idx]
         try:
             tune(workload_file=workloads[idx], args=args)
             break

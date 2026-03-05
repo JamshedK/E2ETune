@@ -3,6 +3,7 @@ import time
 from multi_thread import multi_thread
 import Database
 import json
+from manual_workload_runner import ManualWorkloadRunner
 
 class workload_executor:
     def __init__(self, args, logger, records_log, internal_metrics):
@@ -28,13 +29,13 @@ class workload_executor:
         
         # Step 2: Run OLAP workload 
         print(f"Step 2: Run OLAP workload")
-        workload_path = './olap_workloads/' + workload_file
+        workload_path = './custom_olap_workloads/' + workload_file
         print(f"Workload path: {workload_path}")
         log_file = self.benchmark_config['log_path']
         performance = self.test_by_dwg(workload_path, log_file)
         
         # test_by_dwg returns [negative_avg_time, qps]
-        qps = performance[1]  # Use QPS as our performance metric 
+        qps = performance[0]  # Use QPS as our performance metric 
 
         # negate qps
         if qps > 0:
@@ -54,7 +55,9 @@ class workload_executor:
 
     
     def test_by_dwg(self, workload_path, log_file):
-        mh = multi_thread(self.db, workload_path, int(self.benchmark_config['thread']), log_file)
-
-        mh.data_pre()
-        return mh.run()
+        
+        # run the workload using ManualWorkloadRunner
+        runner = ManualWorkloadRunner()
+        runner.data_pre()
+        throughput, total_time = runner.run()
+        return [total_time, throughput]

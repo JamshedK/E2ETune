@@ -29,7 +29,7 @@ def main():
     knob_config_path = "../knob_config/knob_config.json"
     
     # Set workload path
-    workload_path = "../olap_workloads/tpch_1.wg" 
+    workload_path = "../custom_olap_workloads/tpch_1.wg" 
     
     try:
         # Create Database instance

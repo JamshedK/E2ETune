@@ -22,11 +22,11 @@ class LLMTuning:
         self.query_plan_location = "query_plans/tpch.json"
 
         # Read workload file content - add '.olap_workloads/' 
-        workload_file = os.path.join('./olap_workloads', workload_file)
+        workload_file = os.path.join('./custom_olap_workloads', workload_file)
         with open(workload_file, 'r') as f:
             self.workload_content = f.read()
 
-    def default_run(self, workload_file, args):
+    def get_internal_metrics(self, workload_file, args):
         """Run the default configuration"""
 
         print(f"Running default configuration for workload")
@@ -34,24 +34,27 @@ class LLMTuning:
         # remove auto_conf from the database
         self.db.remove_auto_conf()
 
+        # reset inner metrics
+        self.db.reset_inner_metrics()
+        print(f"Inner metrics reset for workload")
+
         # run the workload with default configuration
         qps = self.executor.run_config(config=None, workload_file=workload_file)
         print(f"Default configuration run complete for workload")
 
         # get the internal metrics
-        internal_metrics = self.db.fetch_inner_metrics()
-        print(f"Internal metrics collected: {internal_metrics}")
-        # save the internal metrics to a file
-        with open(f"internal_metrics/{workload_file.split('.wg')[0]}_internal_metrics.json", "w") as f:
-            json.dump(internal_metrics, f, indent=4)
-        
-        return {"internal_metrics": internal_metrics, "qps": qps}
+        internal_metrics = self.db.fetch_inner_metrics()    
+
+        # format internal metrics
+        inner_metrics_str = self.format_inner_metrics(internal_metrics)
+        print(f"Internal metrics collected for workload: {inner_metrics_str}")
+        return inner_metrics_str
 
     def format_inner_metrics(self, internal_metrics):
         inner_metrics_string = ''
         inner = internal_metrics
         for idx, name in enumerate(inner_names):
-            value = inner[idx]
+            value = inner[name]
             if value > 0 and value < 1:
                 if value < 0.3333: inner_metrics_string += f'{name}: low; '
                 elif value < 0.66667: inner_metrics_string += f'{name}: middle; '
@@ -65,8 +68,8 @@ class LLMTuning:
     
     def get_query_plans(self):
         """Get query plans for the workload"""
-
-        plans = self.db.save_workload_plans(self.workload_file, self.workload_name)
+        workload_path = os.path.join('./custom_olap_workloads', self.workload_file)
+        plans = self.db.save_workload_plans(workload_path, self.workload_name)
         print(f"Query plans collected for workload")
         
         # format the query plans 
@@ -78,8 +81,13 @@ class LLMTuning:
         # Clean and normalize the text
         workload_text = self.workload_content.upper()
 
-        # Split into SQL statements (by semicolon)
-        sql_statements = [stmt.strip() for stmt in workload_text.split(';') if stmt.strip()]
+        # Split into SQL statements single lines
+        sql_statements = []
+        for line in workload_text.splitlines():
+            line = line.strip()
+            if line and not line.startswith('--'):  # ignore empty lines and comments
+                sql_statements.append(line)
+        # sql_statements = [stmt.strip() for stmt in workload_text.split(';') if stmt.strip()]
         total_statements = len(sql_statements)
 
         # 1. Size of workload
@@ -148,10 +156,9 @@ class LLMTuning:
         print(f"Query plans collected: {'; '.join(all_formatted_plans)}")
 
         # # get internal metrics
-        res = self.default_run(self.workload_file, self.args)
-        internal_metrics = res['internal_metrics']
-        qps = res['qps']
-        inner_metrics_str = self.format_inner_metrics(internal_metrics)
+        inner_metrics_str = self.get_internal_metrics(self.workload_file, self.args)
+
+        print(f"Generating prompt for workload {self.workload_name}...")
 
         prompt = f"""You are an expert in database, you are to optimize the parameters of database, please output in json format, for each field, output one of "00% to 10%", "10% to 20%", "20% to 30%", "30% to 40%", "40% to 50%", "50% to 60%", "60% to 70%", "70% to 80%", "80% to 90%", "90% to 100%". The follow information of workloads are offered for you: features, query plans and inner metrics. Every SQL in the workload corresponds to a query plan tree and the query plan tree is represented using parentheses, where each node is followed by a pair of parentheses containing its child nodes, with sub-nodes separated by parentheses, recursively showing the entire tree's hierarchical structure. Additionally, each node carries a cost value estimated by PostgreSQL.
                 workload features: {feature_descrip} query plans in workload: {'; '.join(all_formatted_plans)}; inner metrics: {inner_metrics_str}"""
@@ -163,7 +170,7 @@ class LLMTuning:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--host', type=str, default='localhost', help='the database host')
-    parser.add_argument('--database', type=str, default='benchbase', help='workload file')
+    parser.add_argument('--database', type=str, default='tpch_1_template', help='workload file')
     cmd = parser.parse_args()
     # Load configuration file
     args = parse_config.parse_args("config/config.ini")
@@ -173,6 +180,6 @@ if __name__ == "__main__":
     args['tuning_config']['offline_sample'] += cmd.host
 
     # create a LLMTuning instance
-    llm_tuner = LLMTuning(args, 'tpch_2.wg', 'tpch_2')
+    llm_tuner = LLMTuning(args, 'tpch_220.sql', 'tpch_220')
 
     llm_tuner.generate_prompt()
