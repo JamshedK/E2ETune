@@ -108,7 +108,7 @@ def apply_configuration_and_get_metrics(config, db, executor):
     reset_postgres()
     
     # run config 
-    total_time = executor.run_config(config=config, workload_file='tpch_22.sql')
+    total_time = executor.run_config(config=config, workload_file='tpch_440.sql')
 
     print(f"-----------------Total Time: {total_time}--------------------")
     return total_time
@@ -133,12 +133,12 @@ def main():
     db = Database(config=args, path=args['tuning_config']['knob_config'])
     executor = workload_executor(args, utils.get_logger(args['tuning_config']['log_path']), "training_records.log", internal_metrics=None)
 
-    inference_results_folder = 'final_data/tpch/increase_data_size/22queries_10gb/inference_test3'
+    inference_results_folder = 'final_data/tpch/increase_queries/220_queries/inference_test3'
 
     results_list = []
 
     # run default configuration
-    total_time = default_run('tpch_22.sql', db, executor)
+    total_time = default_run('tpch_440.sql', db, executor)
     results_list.append(("default", total_time))
     print("Default configuration run complete.")
 

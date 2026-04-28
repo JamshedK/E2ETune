@@ -180,6 +180,6 @@ if __name__ == "__main__":
     args['tuning_config']['offline_sample'] += cmd.host
 
     # create a LLMTuning instance
-    llm_tuner = LLMTuning(args, 'tpch_220.sql', 'tpch_220')
+    llm_tuner = LLMTuning(args, 'tpch_440.sql', 'tpch_440')
 
     llm_tuner.generate_prompt()

@@ -41,7 +41,7 @@ class one_thread_given_queries(threading.Thread):
 
 class ManualWorkloadRunner:
     def __init__(self, config_path=''):
-        config_path = '/home/karimnazarovj/E2ETune/config/postgres.ini'
+        config_path = '/home/karimnazarovj/e2etune_final/config/postgres.ini'
         config = ConfigParser()
         config.read(config_path)    
         
