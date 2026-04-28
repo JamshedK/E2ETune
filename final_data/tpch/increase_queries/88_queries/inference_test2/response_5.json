@@ -1,0 +1,21 @@
+{
+    "effective_cache_size": "30% to 40%",
+    "effective_io_concurrency": "30% to 40%",
+    "from_collapse_limit": "00% to 10%",
+    "geqo_effort": "50% to 60%",
+    "geqo_generations": "50% to 60%",
+    "geqo_pool_size": "70% to 80%",
+    "geqo_seed": "90% to 100%",
+    "geqo_threshold": "50% to 60%",
+    "join_collapse_limit": "60% to 70%",
+    "maintenance_work_mem": "60% to 70%",
+    "temp_buffers": "70% to 80%",
+    "temp_file_limit": "middle",
+    "vacuum_cost_delay": "40% to 50%",
+    "vacuum_cost_limit": "60% to 70%",
+    "vacuum_cost_page_dirty": "00% to 10%",
+    "vacuum_cost_page_hit": "90% to 100%",
+    "vacuum_cost_page_miss": "80% to 90%",
+    "wal_writer_delay": "80% to 90%",
+    "work_mem": "40% to 50%"
+}
